@@ -1,16 +1,17 @@
 # BluePrints React UI – Lab P3: SPA con Redux + Axios + JWT
 
 ---
+
 ## Descripción
 
 Este proyecto implementa una Single Page Application (SPA) para la gestión y visualización de Blueprints, desarrollada con React y Redux Toolkit. La aplicación permite consultar planos por autor, visualizarlos en un canvas interactivo y gestionar autenticación mediante JWT.
 
 Se integra con dos backends:
+
 - Lab 4: API REST sin seguridad
 - Lab 5: API REST con autenticación JWT
 
-Además, soporta un modo mock para desarrollo sin dependencia de backend.
----
+## Además, soporta un modo mock para desarrollo sin dependencia de backend.
 
 ## Tecnologías
 
@@ -48,12 +49,12 @@ VITE_API_BASE_URL=http://localhost:8080/api
 VITE_AUTH_BASE_URL=http://localhost:8080
 ```
 
-| Variable | Descripción |
-|---|---|
-| `VITE_USE_MOCK=true` | Datos en memoria, sin backend |
-| `VITE_USE_MOCK=false` | Consume la API REST real |
-| `VITE_API_BASE_URL` | URL base del backend de Blueprints |
-| `VITE_AUTH_BASE_URL` | URL base del servicio de autenticación |
+| Variable              | Descripción                            |
+| --------------------- | -------------------------------------- |
+| `VITE_USE_MOCK=true`  | Datos en memoria, sin backend          |
+| `VITE_USE_MOCK=false` | Consume la API REST real               |
+| `VITE_API_BASE_URL`   | URL base del backend de Blueprints     |
+| `VITE_AUTH_BASE_URL`  | URL base del servicio de autenticación |
 
 ---
 
@@ -61,18 +62,18 @@ VITE_AUTH_BASE_URL=http://localhost:8080
 
 ### Modo mock (`VITE_USE_MOCK=true`)
 
-| Autor | Planos |
-|---|---|
-| `john` | house, garage |
-| `jane` | garden, office |
-| `carlos` | tower |
+| Autor    | Planos         |
+| -------- | -------------- |
+| `john`   | house, garage  |
+| `jane`   | garden, office |
+| `carlos` | tower          |
 
 ### Modo real con Lab 5 (`VITE_USE_MOCK=false`)
 
-| Autor | Planos |
-|---|---|
-| `student` | Casa de campo, Edificio urbano |
-| `assistant` | Torre residencial |
+| Autor       | Planos                         |
+| ----------- | ------------------------------ |
+| `student`   | Casa de campo, Edificio urbano |
+| `assistant` | Torre residencial              |
 
 ---
 
@@ -121,15 +122,15 @@ npm test          # Vitest (48 pruebas)
 npm test
 ```
 
-| Suite | Qué valida | Casos |
-|---|---|---|
-| `blueprintsSlice` | Reducers puros, pending/fulfilled/rejected | 10 |
-| `BlueprintCanvas` | Render, getContext, dibujo, dimensiones | 6 |
-| `BlueprintForm` | Submit, validación JSON, loading state | 6 |
-| `BlueprintList` | Tabla, eventos, fila activa | 5 |
-| `BlueprintsPage` | Integración Redux, dispatch, error banner | 11 |
-| `apimock` | CRUD completo del servicio mock | 10 |
-| **Total** | | **48** |
+| Suite             | Qué valida                                 | Casos  |
+| ----------------- | ------------------------------------------ | ------ |
+| `blueprintsSlice` | Reducers puros, pending/fulfilled/rejected | 10     |
+| `BlueprintCanvas` | Render, getContext, dibujo, dimensiones    | 6      |
+| `BlueprintForm`   | Submit, validación JSON, loading state     | 6      |
+| `BlueprintList`   | Tabla, eventos, fila activa                | 5      |
+| `BlueprintsPage`  | Integración Redux, dispatch, error banner  | 11     |
+| `apimock`         | CRUD completo del servicio mock            | 10     |
+| **Total**         |                                            | **48** |
 
 ---
 

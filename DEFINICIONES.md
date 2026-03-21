@@ -1,7 +1,9 @@
 # Definiciones clave del laboratorio
 
 ## Blueprint (Plano)
+
 Entidad de negocio con tres atributos:
+
 - `author` (string) – nombre del autor que creó el plano.
 - `name` (string) – identificador descriptivo del plano.
 - `points` (array) – lista de puntos `{x, y}` que forman la figura.
@@ -12,14 +14,14 @@ El laboratorio implementa el patrón **estrategia de servicio**: ambos módulos 
 
 ## Redux Toolkit – conceptos aplicados
 
-| Concepto | Dónde se usa |
-|---|---|
-| `createSlice` | `blueprintsSlice.js` – define estado, reducers y extra-reducers |
+| Concepto           | Dónde se usa                                                         |
+| ------------------ | -------------------------------------------------------------------- |
+| `createSlice`      | `blueprintsSlice.js` – define estado, reducers y extra-reducers      |
 | `createAsyncThunk` | `fetchAuthors`, `fetchByAuthor`, `fetchBlueprint`, `createBlueprint` |
-| `createSelector` | `selectTop5ByPoints` – memo selector derivado |
-| `configureStore` | `store/index.js` – registra el reducer |
-| `useSelector` | Páginas y componentes que leen el estado |
-| `useDispatch` | Páginas que lanzan thunks o acciones |
+| `createSelector`   | `selectTop5ByPoints` – memo selector derivado                        |
+| `configureStore`   | `store/index.js` – registra el reducer                               |
+| `useSelector`      | Páginas y componentes que leen el estado                             |
+| `useDispatch`      | Páginas que lanzan thunks o acciones                                 |
 
 ## Interceptores de Axios
 
@@ -38,6 +40,7 @@ El backend del Lab 5 emite tokens firmados con **RS256**. El flujo es:
 ## Canvas API
 
 El `BlueprintCanvas` usa la API nativa de `<canvas>`:
+
 - `ctx.moveTo(x0, y0)` → posiciona el "lápiz" en el primer punto.
 - `ctx.lineTo(xi, yi)` → dibuja un segmento hasta el punto `i`.
 - `ctx.stroke()` → aplica el trazo.

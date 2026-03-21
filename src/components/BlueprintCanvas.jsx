@@ -9,8 +9,8 @@
 import { useEffect, useRef } from 'react'
 
 const GRID_SIZE = 40
-const LINE_COLOR = '#93c5fd'   // azul claro
-const POINT_COLOR = '#fbbf24'  // ámbar
+const LINE_COLOR = '#93c5fd' // azul claro
+const POINT_COLOR = '#fbbf24' // ámbar
 const BG_COLOR = '#0b1220'
 const GRID_COLOR = 'rgba(148,163,184,0.12)'
 
@@ -29,10 +29,16 @@ export default function BlueprintCanvas({ points = [], width = 520, height = 360
     ctx.strokeStyle = GRID_COLOR
     ctx.lineWidth = 1
     for (let x = 0; x <= canvas.width; x += GRID_SIZE) {
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke()
+      ctx.beginPath()
+      ctx.moveTo(x, 0)
+      ctx.lineTo(x, canvas.height)
+      ctx.stroke()
     }
     for (let y = 0; y <= canvas.height; y += GRID_SIZE) {
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke()
+      ctx.beginPath()
+      ctx.moveTo(0, y)
+      ctx.lineTo(canvas.width, y)
+      ctx.stroke()
     }
 
     if (!points.length) {

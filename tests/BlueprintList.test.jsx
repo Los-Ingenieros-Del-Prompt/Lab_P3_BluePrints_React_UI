@@ -3,7 +3,14 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import BlueprintList from '../src/components/BlueprintList.jsx'
 
 const items = [
-  { author: 'john', name: 'house', points: [{ x: 0, y: 0 }, { x: 10, y: 10 }] },
+  {
+    author: 'john',
+    name: 'house',
+    points: [
+      { x: 0, y: 0 },
+      { x: 10, y: 10 },
+    ],
+  },
   { author: 'john', name: 'garage', points: [{ x: 5, y: 5 }] },
 ]
 

@@ -53,7 +53,10 @@ describe('apimock – create', () => {
     const payload = {
       author: 'test_autor',
       name: 'test_plano',
-      points: [{ x: 0, y: 0 }, { x: 10, y: 10 }],
+      points: [
+        { x: 0, y: 0 },
+        { x: 10, y: 10 },
+      ],
     }
     const result = await apimock.create(payload)
     expect(result.author).toBe('test_autor')

@@ -66,7 +66,9 @@ export default function BlueprintForm({ onSubmit, loading = false }) {
           onChange={(e) => setPointsJSON(e.target.value)}
           style={{ fontFamily: 'monospace', fontSize: '0.85rem' }}
         />
-        {jsonError && <p style={{ color: '#f87171', margin: '4px 0 0', fontSize: '0.85rem' }}>{jsonError}</p>}
+        {jsonError && (
+          <p style={{ color: '#f87171', margin: '4px 0 0', fontSize: '0.85rem' }}>{jsonError}</p>
+        )}
       </div>
 
       <div style={{ marginTop: 12 }}>

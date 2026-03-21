@@ -21,7 +21,11 @@ export default function ErrorBanner({ message, onRetry }) {
     >
       <span style={{ flex: 1 }}>{message}</span>
       {onRetry && (
-        <button className="btn" style={{ color: '#fca5a5', borderColor: '#991b1b' }} onClick={onRetry}>
+        <button
+          className="btn"
+          style={{ color: '#fca5a5', borderColor: '#991b1b' }}
+          onClick={onRetry}
+        >
           Reintentar
         </button>
       )}

@@ -23,7 +23,9 @@ export default function BlueprintDetailPage() {
     return (
       <div className="card">
         <p style={{ color: '#f87171' }}>Error: {error}</p>
-        <Link to="/" className="btn">← Volver</Link>
+        <Link to="/" className="btn">
+          ← Volver
+        </Link>
       </div>
     )
 
@@ -46,7 +48,9 @@ export default function BlueprintDetailPage() {
             Puntos: <strong style={{ color: '#fbbf24' }}>{bp.points?.length ?? 0}</strong>
           </p>
         </div>
-        <Link to="/" className="btn">← Volver</Link>
+        <Link to="/" className="btn">
+          ← Volver
+        </Link>
       </div>
 
       <div style={{ marginTop: 20 }}>

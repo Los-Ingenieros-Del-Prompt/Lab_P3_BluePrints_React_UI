@@ -37,10 +37,10 @@ export default function BlueprintsPage() {
   const items = byAuthor[selectedAuthor] || []
 
   useEffect(() => {
-  if (localStorage.getItem('token')) {
-    dispatch(fetchAuthors())
-  }
-}, [dispatch])
+    if (localStorage.getItem('token')) {
+      dispatch(fetchAuthors())
+    }
+  }, [dispatch])
 
   const totalPoints = useMemo(
     () => items.reduce((acc, bp) => acc + (bp.points?.length ?? 0), 0),
@@ -75,10 +75,12 @@ export default function BlueprintsPage() {
   }
 
   return (
-    <div className="grid" style={{ gridTemplateColumns: '1.1fr 1.4fr', gap: 24, alignItems: 'start' }}>
+    <div
+      className="grid"
+      style={{ gridTemplateColumns: '1.1fr 1.4fr', gap: 24, alignItems: 'start' }}
+    >
       {/* ── Panel izquierdo ── */}
       <section className="grid" style={{ gap: 16 }}>
-
         {/* Buscador */}
         <div className="card">
           <h2 style={{ marginTop: 0 }}>Blueprints</h2>
@@ -107,15 +109,10 @@ export default function BlueprintsPage() {
             {selectedAuthor ? `Planos de ${selectedAuthor}:` : 'Resultados'}
           </h3>
           {status === 'loading' && <p className="muted">Cargando autores…</p>}
-          <BlueprintList
-            items={items}
-            onSelect={handleOpen}
-            currentName={current?.name}
-          />
+          <BlueprintList items={items} onSelect={handleOpen} currentName={current?.name} />
           {!!items.length && (
             <p style={{ marginTop: 12, fontWeight: 700 }}>
-              Total de puntos del autor:{' '}
-              <span style={{ color: '#93c5fd' }}>{totalPoints}</span>
+              Total de puntos del autor: <span style={{ color: '#93c5fd' }}>{totalPoints}</span>
             </p>
           )}
         </div>
@@ -163,14 +160,13 @@ export default function BlueprintsPage() {
       <section className="card" style={{ position: 'sticky', top: 24 }}>
         {/* Requisito 5: nombre del plano en el DOM como parte del estado Redux */}
         <h3 style={{ marginTop: 0 }}>
-          Plano actual:{' '}
-          <span style={{ color: '#93c5fd' }}>{current?.name ?? '—'}</span>
+          Plano actual: <span style={{ color: '#93c5fd' }}>{current?.name ?? '—'}</span>
         </h3>
         {current && (
           <p style={{ margin: '0 0 10px', fontSize: '0.85rem', color: '#94a3b8' }}>
             Autor: <strong style={{ color: '#e2e8f0' }}>{current.author}</strong>
-            &nbsp;·&nbsp;
-            Puntos: <strong style={{ color: '#fbbf24' }}>{current.points?.length ?? 0}</strong>
+            &nbsp;·&nbsp; Puntos:{' '}
+            <strong style={{ color: '#fbbf24' }}>{current.points?.length ?? 0}</strong>
           </p>
         )}
         <BlueprintCanvas points={current?.points ?? []} />

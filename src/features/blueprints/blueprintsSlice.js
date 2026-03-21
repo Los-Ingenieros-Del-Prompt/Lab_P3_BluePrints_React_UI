@@ -47,12 +47,11 @@ export const createBlueprint = createAsyncThunk(
   },
 )
 
-
 const initialState = {
   authors: [],
   byAuthor: {},
   current: null,
-  status: 'idle',     // estado global (para fetchAuthors)
+  status: 'idle', // estado global (para fetchAuthors)
   authorStatus: 'idle', // estado de fetchByAuthor
   createStatus: 'idle',
   error: null,
@@ -71,7 +70,9 @@ const blueprintsSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(fetchAuthors.pending, (s) => { s.status = 'loading' })
+      .addCase(fetchAuthors.pending, (s) => {
+        s.status = 'loading'
+      })
       .addCase(fetchAuthors.fulfilled, (s, a) => {
         s.status = 'succeeded'
         s.authors = a.payload
@@ -82,7 +83,9 @@ const blueprintsSlice = createSlice({
       })
 
     builder
-      .addCase(fetchByAuthor.pending, (s) => { s.authorStatus = 'loading' })
+      .addCase(fetchByAuthor.pending, (s) => {
+        s.authorStatus = 'loading'
+      })
       .addCase(fetchByAuthor.fulfilled, (s, a) => {
         s.authorStatus = 'succeeded'
         s.byAuthor[a.payload.author] = a.payload.items
@@ -93,11 +96,17 @@ const blueprintsSlice = createSlice({
       })
 
     builder
-      .addCase(fetchBlueprint.fulfilled, (s, a) => { s.current = a.payload })
-      .addCase(fetchBlueprint.rejected, (s, a) => { s.error = a.error.message })
+      .addCase(fetchBlueprint.fulfilled, (s, a) => {
+        s.current = a.payload
+      })
+      .addCase(fetchBlueprint.rejected, (s, a) => {
+        s.error = a.error.message
+      })
 
     builder
-      .addCase(createBlueprint.pending, (s) => { s.createStatus = 'loading' })
+      .addCase(createBlueprint.pending, (s) => {
+        s.createStatus = 'loading'
+      })
       .addCase(createBlueprint.fulfilled, (s, a) => {
         s.createStatus = 'succeeded'
         const bp = a.payload
@@ -116,8 +125,7 @@ const blueprintsSlice = createSlice({
 
 export const { clearCurrent, clearError } = blueprintsSlice.actions
 
-export const selectByAuthor = (author) => (state) =>
-  state.blueprints.byAuthor[author] || []
+export const selectByAuthor = (author) => (state) => state.blueprints.byAuthor[author] || []
 
 export const selectTop5ByPoints = createSelector(
   (state) => state.blueprints.byAuthor,

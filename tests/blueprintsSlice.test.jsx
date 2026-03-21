@@ -26,7 +26,10 @@ describe('blueprintsSlice – reducers', () => {
   })
 
   it('clearCurrent pone current en null', () => {
-    const state = reducer({ ...initial, current: { name: 'test', author: 'a', points: [] } }, clearCurrent())
+    const state = reducer(
+      { ...initial, current: { name: 'test', author: 'a', points: [] } },
+      clearCurrent(),
+    )
     expect(state.current).toBeNull()
   })
 
@@ -44,9 +47,7 @@ describe('blueprintsSlice – extraReducers fetchByAuthor', () => {
   })
 
   it('fulfilled guarda items por autor', () => {
-    const items = [
-      { author: 'john', name: 'house', points: [{ x: 0, y: 0 }] },
-    ]
+    const items = [{ author: 'john', name: 'house', points: [{ x: 0, y: 0 }] }]
     const action = {
       type: fetchByAuthor.fulfilled.type,
       payload: { author: 'john', items },

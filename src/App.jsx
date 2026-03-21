@@ -17,17 +17,13 @@ export default function App() {
   return (
     <div className="container">
       <header>
-        <h1 style={{ margin: 0, fontSize: '1.2rem' }}>
-          ECI – Blueprints React Lab
-        </h1>
+        <h1 style={{ margin: 0, fontSize: '1.2rem' }}>ECI – Blueprints React Lab</h1>
         <nav>
-          <NavLink to="/" end>Blueprints</NavLink>
+          <NavLink to="/" end>
+            Blueprints
+          </NavLink>
           {isLoggedIn ? (
-            <button
-              className="btn"
-              style={{ marginLeft: 8 }}
-              onClick={handleLogout}
-            >
+            <button className="btn" style={{ marginLeft: 8 }} onClick={handleLogout}>
               Logout
             </button>
           ) : (

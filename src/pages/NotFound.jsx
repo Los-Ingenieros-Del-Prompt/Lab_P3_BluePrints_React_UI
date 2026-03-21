@@ -4,7 +4,9 @@ export default function NotFound() {
   return (
     <div className="card" style={{ textAlign: 'center', marginTop: 40 }}>
       <h2>404 – Página no encontrada</h2>
-      <Link to="/" className="btn primary">← Volver al inicio</Link>
+      <Link to="/" className="btn primary">
+        ← Volver al inicio
+      </Link>
     </div>
   )
 }

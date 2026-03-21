@@ -23,17 +23,15 @@ const apirealclient = {
   },
 
   async getByAuthor(author) {
-  const res = await api.get(`/blueprints/author/${encodeURIComponent(author)}`)
-  return unwrap(res)
+    const res = await api.get(`/blueprints/author/${encodeURIComponent(author)}`)
+    return unwrap(res)
   },
 
   async getByAuthorAndName(author, name) {
-  const items = await this.getByAuthor(author)
-  const bp = items.find(
-    (b) => b.name?.toLowerCase() === name.toLowerCase()
-  )
-  if (!bp) throw new Error(`Blueprint not found: ${author}/${name}`)
-  return bp
+    const items = await this.getByAuthor(author)
+    const bp = items.find((b) => b.name?.toLowerCase() === name.toLowerCase())
+    if (!bp) throw new Error(`Blueprint not found: ${author}/${name}`)
+    return bp
   },
 
   async create(payload) {

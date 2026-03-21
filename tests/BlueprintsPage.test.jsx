@@ -89,16 +89,21 @@ describe('BlueprintsPage – interacción', () => {
   it('no despacha fetchByAuthor si el input está vacío', () => {
     const { spy } = renderPage()
     fireEvent.click(screen.getByText(/Get blueprints/i))
-    const calls = spy.mock.calls.filter(
-      (c) => c[0]?.type === 'blueprints/fetchByAuthor',
-    )
+    const calls = spy.mock.calls.filter((c) => c[0]?.type === 'blueprints/fetchByAuthor')
     expect(calls).toHaveLength(0)
   })
 })
 
 describe('BlueprintsPage – con datos precargados', () => {
   const items = [
-    { author: 'john', name: 'house', points: [{ x: 0, y: 0 }, { x: 10, y: 10 }] },
+    {
+      author: 'john',
+      name: 'house',
+      points: [
+        { x: 0, y: 0 },
+        { x: 10, y: 10 },
+      ],
+    },
     { author: 'john', name: 'garage', points: [{ x: 5, y: 5 }] },
   ]
 
