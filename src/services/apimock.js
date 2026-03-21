@@ -75,13 +75,11 @@ let mockData = [
 const delay = (ms = 250) => new Promise((r) => setTimeout(r, ms))
 
 const apimock = {
-  /** Retorna todos los blueprints */
   async getAll() {
     await delay()
     return [...mockData]
   },
 
-  /** Retorna los blueprints de un autor */
   async getByAuthor(author) {
     await delay()
     const result = mockData.filter((b) => b.author.toLowerCase() === author.toLowerCase())
@@ -89,7 +87,6 @@ const apimock = {
     return result
   },
 
-  /** Retorna un blueprint específico por autor y nombre */
   async getByAuthorAndName(author, name) {
     await delay()
     const bp = mockData.find(
@@ -101,7 +98,6 @@ const apimock = {
     return { ...bp }
   },
 
-  /** Crea un nuevo blueprint y lo agrega al store en memoria */
   async create(payload) {
     await delay()
     const exists = mockData.some(

@@ -36,14 +36,12 @@ export default function BlueprintsPage() {
 
   const items = byAuthor[selectedAuthor] || []
 
-  // Cargar autores al montar
   useEffect(() => {
   if (localStorage.getItem('token')) {
     dispatch(fetchAuthors())
   }
 }, [dispatch])
 
-  // Total de puntos del autor seleccionado
   const totalPoints = useMemo(
     () => items.reduce((acc, bp) => acc + (bp.points?.length ?? 0), 0),
     [items],
@@ -63,7 +61,6 @@ export default function BlueprintsPage() {
     dispatch(createBlueprint(payload)).then((action) => {
       if (createBlueprint.fulfilled.match(action)) {
         setShowForm(false)
-        // Recargar lista del autor si coincide
         if (selectedAuthor && action.payload.author === selectedAuthor) {
           dispatch(fetchByAuthor(selectedAuthor))
         }

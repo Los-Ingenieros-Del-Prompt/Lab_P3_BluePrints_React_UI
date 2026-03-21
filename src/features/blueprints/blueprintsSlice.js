@@ -18,8 +18,6 @@
 import { createAsyncThunk, createSlice, createSelector } from '@reduxjs/toolkit'
 import blueprintsService from '../../services/blueprintsService.js'
 
-// ── Thunks ────────────────────────────────────────────────────────────────────
-
 export const fetchAuthors = createAsyncThunk('blueprints/fetchAuthors', async () => {
   const all = await blueprintsService.getAll()
   return [...new Set(all.map((bp) => bp.author))]
@@ -49,7 +47,6 @@ export const createBlueprint = createAsyncThunk(
   },
 )
 
-// ── Slice ─────────────────────────────────────────────────────────────────────
 
 const initialState = {
   authors: [],
@@ -73,7 +70,6 @@ const blueprintsSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    // fetchAuthors
     builder
       .addCase(fetchAuthors.pending, (s) => { s.status = 'loading' })
       .addCase(fetchAuthors.fulfilled, (s, a) => {
@@ -85,7 +81,6 @@ const blueprintsSlice = createSlice({
         s.error = a.error.message
       })
 
-    // fetchByAuthor
     builder
       .addCase(fetchByAuthor.pending, (s) => { s.authorStatus = 'loading' })
       .addCase(fetchByAuthor.fulfilled, (s, a) => {
@@ -97,12 +92,10 @@ const blueprintsSlice = createSlice({
         s.error = a.error.message
       })
 
-    // fetchBlueprint
     builder
       .addCase(fetchBlueprint.fulfilled, (s, a) => { s.current = a.payload })
       .addCase(fetchBlueprint.rejected, (s, a) => { s.error = a.error.message })
 
-    // createBlueprint
     builder
       .addCase(createBlueprint.pending, (s) => { s.createStatus = 'loading' })
       .addCase(createBlueprint.fulfilled, (s, a) => {
@@ -123,13 +116,9 @@ const blueprintsSlice = createSlice({
 
 export const { clearCurrent, clearError } = blueprintsSlice.actions
 
-// ── Selectors ─────────────────────────────────────────────────────────────────
-
-/** Todos los blueprints del autor seleccionado */
 export const selectByAuthor = (author) => (state) =>
   state.blueprints.byAuthor[author] || []
 
-/** Top-5 blueprints con más puntos de todos los autores cargados */
 export const selectTop5ByPoints = createSelector(
   (state) => state.blueprints.byAuthor,
   (byAuthor) =>

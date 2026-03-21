@@ -12,7 +12,6 @@ const api = axios.create({
   timeout: 8000,
 })
 
-// ── Request interceptor: agrega Authorization si hay token ──────────────────
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token')
   if (token) {
@@ -21,13 +20,11 @@ api.interceptors.request.use((config) => {
   return config
 })
 
-// ── Response interceptor: limpia token si el servidor rechaza con 401 ───────
 api.interceptors.response.use(
   (res) => res,
   (err) => {
     if (err.response?.status === 401) {
       localStorage.removeItem('token')
-      // Puedes redirigir a /login si tienes acceso al router aquí
     }
     return Promise.reject(err)
   },

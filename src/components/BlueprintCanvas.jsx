@@ -22,12 +22,10 @@ export default function BlueprintCanvas({ points = [], width = 520, height = 360
     if (!canvas) return
     const ctx = canvas.getContext('2d')
 
-    // ── fondo ────────────────────────────────────────────────────────────────
     ctx.clearRect(0, 0, canvas.width, canvas.height)
     ctx.fillStyle = BG_COLOR
     ctx.fillRect(0, 0, canvas.width, canvas.height)
 
-    // ── grilla ───────────────────────────────────────────────────────────────
     ctx.strokeStyle = GRID_COLOR
     ctx.lineWidth = 1
     for (let x = 0; x <= canvas.width; x += GRID_SIZE) {
@@ -38,7 +36,6 @@ export default function BlueprintCanvas({ points = [], width = 520, height = 360
     }
 
     if (!points.length) {
-      // ── mensaje vacío ─────────────────────────────────────────────────────
       ctx.fillStyle = 'rgba(148,163,184,0.5)'
       ctx.font = '15px ui-sans-serif, system-ui'
       ctx.textAlign = 'center'
@@ -46,7 +43,6 @@ export default function BlueprintCanvas({ points = [], width = 520, height = 360
       return
     }
 
-    // ── segmentos consecutivos ────────────────────────────────────────────────
     if (points.length > 1) {
       ctx.strokeStyle = LINE_COLOR
       ctx.lineWidth = 2
@@ -59,7 +55,6 @@ export default function BlueprintCanvas({ points = [], width = 520, height = 360
       ctx.stroke()
     }
 
-    // ── puntos ────────────────────────────────────────────────────────────────
     ctx.fillStyle = POINT_COLOR
     for (const p of points) {
       ctx.beginPath()
@@ -67,7 +62,6 @@ export default function BlueprintCanvas({ points = [], width = 520, height = 360
       ctx.fill()
     }
 
-    // ── etiqueta primer punto ─────────────────────────────────────────────────
     ctx.fillStyle = 'rgba(251,191,36,0.85)'
     ctx.font = 'bold 11px ui-sans-serif'
     ctx.textAlign = 'left'
